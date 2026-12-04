@@ -1,0 +1,161 @@
+/* ===== Fase 1: variáveis (cores e fontes da arte) ===== */
+:root {
+  --cor-fundo: #000000;
+  --cor-vermelho: #ff3131;
+  --cor-vermelho-escuro: #b61c1e;
+  --cor-amarelo: #ffc15e;
+  --cor-linha: #e1492e;
+
+  --fonte-titulo: "Anton", Impact, sans-serif;
+  --fonte-apoio: "Archivo Black", Arial, sans-serif;
+}
+
+/* ===== Fase 2: reset básico ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  background-color: var(--cor-fundo);
+  color: var(--cor-vermelho);
+  font-family: var(--fonte-apoio);
+  overflow-x: hidden;
+}
+
+/* ===== Fase 3: o cartaz (coluna central) ===== */
+.cartaz {
+  width: min(100%, 34rem);
+  padding: 2.5rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  text-align: center;
+}
+
+.cartaz__linha {
+  width: 55%;
+  height: 3px;
+  border: none;
+  background-color: var(--cor-linha);
+}
+
+.cartaz__titulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  font-weight: normal;
+}
+
+.cartaz__dont,
+.cartaz__run {
+  font-family: var(--fonte-titulo);
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+.cartaz__dont {
+  font-size: clamp(6rem, 33vw, 11rem);
+}
+
+.cartaz__skip {
+  font-family: var(--fonte-apoio);
+  font-size: clamp(2rem, 9vw, 3.25rem);
+  color: var(--cor-amarelo);
+  text-transform: uppercase;
+  letter-spacing: -0.06em;
+}
+
+.cartaz__caveira {
+  width: min(80%, 22rem);
+  height: auto;
+  filter: drop-shadow(0 0 1.5rem rgba(255, 49, 49, 0.25));
+  animation: pulsar 3s ease-in-out infinite;
+}
+
+.cartaz__run {
+  font-size: clamp(4.5rem, 24vw, 8.5rem);
+  white-space: nowrap;
+}
+
+/* ===== Fase 4: contagem regressiva ===== */
+.contador {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contador__data {
+  color: var(--cor-amarelo);
+  font-size: clamp(0.9rem, 4vw, 1.1rem);
+  letter-spacing: 0.15em;
+}
+
+.contador__grade {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.contador__bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem 0.25rem;
+  border: 2px solid var(--cor-vermelho-escuro);
+}
+
+.contador__numero {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.25rem, 12vw, 3.5rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.contador__rotulo {
+  color: var(--cor-amarelo);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.contador__fim {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.5rem, 13vw, 4rem);
+  color: var(--cor-amarelo);
+  text-transform: uppercase;
+}
+
+/* ===== Fase 5: animação ===== */
+@keyframes pulsar {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartaz__caveira {
+    animation: none;
+  }
+}

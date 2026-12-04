@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Don't Skip — Run Away</title>
+  <meta name="description" content="Contagem regressiva para 07/12/2026 às 19h.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="cartaz">
+    <hr class="cartaz__linha">
+
+    <h1 class="cartaz__titulo">
+      <span class="cartaz__dont">Don't</span>
+      <span class="cartaz__skip">Skip</span>
+    </h1>
+
+    <img class="cartaz__caveira" src="img/caveira.png" alt="Caveira vermelha sobre um X pintado" width="612" height="534">
+
+    <section class="contador" aria-label="Contagem regressiva">
+      <p class="contador__data">07.12.2026 · 19H</p>
+
+      <div class="contador__grade" id="contador" role="timer">
+        <div class="contador__bloco">
+          <span class="contador__numero" id="dias">00</span>
+          <span class="contador__rotulo">Dias</span>
+        </div>
+        <div class="contador__bloco">
+          <span class="contador__numero" id="horas">00</span>
+          <span class="contador__rotulo">Horas</span>
+        </div>
+        <div class="contador__bloco">
+          <span class="contador__numero" id="minutos">00</span>
+          <span class="contador__rotulo">Min</span>
+        </div>
+        <div class="contador__bloco">
+          <span class="contador__numero" id="segundos">00</span>
+          <span class="contador__rotulo">Seg</span>
+        </div>
+      </div>
+
+      <p class="contador__fim" id="mensagem-fim" hidden>Chegou a hora</p>
+    </section>
+
+    <p class="cartaz__run">Run Away</p>
+  </main>
+</body>
+</html>
